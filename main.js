@@ -1,23 +1,29 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const nameElement = document.querySelectorAll('#name');
-    const usernameElement = document.querySelectorAll('#username');
-    const avatarELement = document.querySelectorAll('#avatar');
-    const reposiElement = document.querySelectorAll('#reposi');
-    const followersElement = document.querySelectorAll('#followers');
-    const followingElement = document.querySelectorAll('#following')
-    const linksElement = document.querySelectorAll('#links');
+    const nameElement = document.querySelector('#name');
+    const usernameElement = document.querySelector('#username');
+    const avatarElement = document.querySelector('#avatar');
+    const reposElement = document.querySelector('#repos');
+    const followersElement = document.querySelector('#followers');
+    const followingElement = document.querySelector('#following');
+    const linkElement = document.querySelector('#link'); 
 
     fetch('https://api.github.com/users/LucGabriel08')
     .then(function(res) {
+        if (!res.ok) throw new Error("Erro na API");
         return res.json();
     })
     .then(function(json) {
-        nameElement.innerText = json.name;
-        usernameElement.innerText = json.login;
-        avatarELement.innerText = json.avatar_url;
-        followersElement.innerText = json.followers;
-        followingElement.innerText = json.following;
-        reposiElement.innerText = json.public_reposi
-        linksElement.innerText = json.html_url;
+        nameElement.textContent = json.name || "Não informado"; 
+        usernameElement.textContent = `@${json.login}`;
+        avatarElement.src = json.avatar_url; 
+        reposElement.textContent = json.public_repos; 
+        followersElement.textContent = json.followers;
+        followingElement.textContent = json.following;
+        linkElement.href = json.html_url; 
+        linkElement.textContent = "Ver perfil no GitHub";
     })
-})
+    .catch(function(error) {
+        console.error("Erro:", error);
+        
+    });
+});
